@@ -1,0 +1,41 @@
+﻿<Window x:Class="Lolverlay.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Width="240"
+        Height="180"
+        Topmost="True"
+        ShowInTaskbar="True"
+        Loaded="Window_Loaded"
+        MouseLeftButtonDown="Window_MouseLeftButtonDown">
+    <StackPanel Margin="8">
+        <Button x:Name="EditButton" Content="Edit" Click="EditButton_Click" Width="60" />
+        <StackPanel x:Name="EditPanel" Visibility="Collapsed" Margin="0,5,0,5">
+            <CheckBox Content="CS per Minute" IsChecked="{Binding ShowCS, Mode=TwoWay}" />
+            <CheckBox Content="Gold per Minute" IsChecked="{Binding ShowGPM, Mode=TwoWay}" />
+            <CheckBox Content="Deaths" IsChecked="{Binding ShowDeaths, Mode=TwoWay}" />
+        </StackPanel>
+        <TextBlock x:Name="CsmText"
+                   Text="CS/min: --"
+                   Visibility="{Binding ShowCsm, Converter={StaticResource BoolToVis}}"
+                   ToolTip="CS per Minute: Number of minions/champions killed per minute.\nGreen: ≥ 7, Yellow: 6-6.9, Red: 6." />
+        <TextBlock x:Name="GpmText"
+                   Text="Gold/min: --"
+                   Visibility="{Binding ShowGpm, Converter={StaticResource BoolToVis}}"
+                   ToolTip="G350 (Top/Mid/ADC), 320 (Jungle), 220 (Support)." />
+        <TextBlock x:Name="DeathsText"
+                   Text="Deaths: --"
+                   Visibility="{Binding ShowDeaths, Converter={StaticResource BoolToVis}}"
+                   ToolTip="G=3,Y:3-4,R:=5" />
+        <TextBlock x:Name="KdaText"
+                   Text="KDA: --"
+                   Visibility="{Binding ShowKda, Converter={StaticResource BoolToVis}}"
+                   ToolTip="" />
+        <TextBlock x:Name="VsmText"
+                   Text="Vision/min: --"
+                   Visibility="{Binding ShowVsm, Converter={StaticResource BoolToVis}}"
+                   ToolTip="" />
+    </StackPanel>
+</Window>
